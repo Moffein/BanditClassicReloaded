@@ -13,7 +13,7 @@ namespace BanditClassicReloaded.Tweaks
             skill.skillNameToken = "Blast";
 
             skill.skillDescriptionToken = "Fire a slug for <style=cIsDamage>200% damage</style>. Can hold up to 8 bullets.";
-            skill.baseRechargeInterval = 1.2f;
+            skill.baseRechargeInterval = 1.3f;
 
             On.EntityStates.Commando.CommandoWeapon.FireShotgun.OnEnter += FireShotgun_OnEnter1;
             IL.EntityStates.Commando.CommandoWeapon.FireShotgun.OnEnter += PrimaryILTweaks;
