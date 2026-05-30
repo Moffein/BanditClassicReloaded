@@ -56,14 +56,12 @@ namespace BanditClassicReloaded
 
         private ProjectileDamage projectileDamage;
         private ProjectileController projectileController;
-        private TeamFilter teamFilter;
         private ProjectileStickOnImpact psi;
 
         private void OnEnable()
         {
             if (!projectileDamage) projectileDamage = GetComponent<ProjectileDamage>();
             if (!projectileController) projectileController = GetComponent<ProjectileController>();
-            if (!teamFilter) GetComponent<TeamFilter>();
 
             psi = GetComponent<ProjectileStickOnImpact>();
             if (psi)
@@ -109,7 +107,7 @@ namespace BanditClassicReloaded
                 procCoefficient = 1f,
                 radius = blastRadius,
                 damageColorIndex = DamageColorIndex.Default,
-                teamIndex = teamFilter ? teamFilter.teamIndex : TeamIndex.None
+                teamIndex = projectileController.teamFilter ? projectileController.teamFilter.teamIndex : TeamIndex.None,
             }.Fire();
 
             if (blastEffectPrefab)

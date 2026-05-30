@@ -17,7 +17,7 @@ using static UnityEngine.GUI;
 namespace BanditClassicReloaded
 {
     [BepInDependency("com.bepis.r2api")]
-    [BepInPlugin("com.Moffein.BanditClassicReloaded", "BanditClassicReloaded", "1.0.0")]
+    [BepInPlugin("com.Moffein.BanditClassicReloaded", "BanditClassicReloaded", "1.0.1")]
     public class BanditClassicReloadedPlugin : BaseUnityPlugin
     {
         private void Awake()
