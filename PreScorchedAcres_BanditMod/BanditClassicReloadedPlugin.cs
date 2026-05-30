@@ -11,6 +11,7 @@ using static Facepunch.Steamworks.Inventory.Item;
 using static ProBuilder.Core.pb_UV;
 using static ProBuilder.MeshOperations.pb_MeshImporter;
 using static UnityEngine.GUI;
+using System.Collections;
 
 [module: UnverifiableCode]
 [assembly: SecurityPermission(SecurityAction.RequestMinimum, SkipVerification = true)]
@@ -23,6 +24,14 @@ namespace BanditClassicReloaded
         private void Awake()
         {
             GameObject bodyPrefab = Resources.Load<GameObject>("Prefabs/CharacterBodies/BanditBody");
+
+            //Fix glacial freeze
+            var ssoh = bodyPrefab.GetComponent<SetStateOnHurt>();
+            if (ssoh && ssoh.idleStateMachine != null && ssoh.idleStateMachine.Length > 0)
+            {
+                ssoh.idleStateMachine[0] = ssoh.idleStateMachine[1];
+            }
+
             bodyPrefab.GetComponent<ModelLocator>().modelTransform.gameObject.AddComponent<MenuSound>();
             bodyPrefab.AddComponent<HidePistolMesh>();
             SkillLocator skillLocator = bodyPrefab.GetComponent<SkillLocator>();
