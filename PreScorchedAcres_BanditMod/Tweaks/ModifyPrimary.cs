@@ -47,6 +47,7 @@ namespace BanditClassicReloaded.Tweaks
         {
             EntityStates.Commando.CommandoWeapon.FireShotgun.baseMaxDuration = 0.2f; //Balance around max autofire from Returns
             EntityStates.Commando.CommandoWeapon.FireShotgun.damageCoefficient = 2f;
+            EntityStates.Commando.CommandoWeapon.FireShotgun.force = 400f;
             orig(self);
         }
 
