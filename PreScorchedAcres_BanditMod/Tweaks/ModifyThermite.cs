@@ -46,6 +46,8 @@ namespace BanditClassicReloaded.Tweaks
                     self.characterMotor.velocity = new Vector3(self.characterMotor.velocity.x, 6f, self.characterMotor.velocity.z);   //Bandit2 FireShiv Shorthop Velocity = 6
                 }
             }
+
+            Util.PlaySound("Play_engi_M2_throw", self.gameObject);
         }
     }
 }
