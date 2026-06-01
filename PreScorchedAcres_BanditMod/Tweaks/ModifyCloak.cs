@@ -22,7 +22,7 @@ namespace BanditClassicReloaded.Tweaks
             orig(self);
             if (self.isAuthority)
             {
-                if (self.characterMotor && !self.characterMotor.isGrounded)
+                if (self.characterMotor && !self.characterMotor.isGrounded && self.characterMotor.velocity.y < 17f)
                 {
                     self.characterMotor.velocity = new Vector3(self.characterMotor.velocity.x, 17f, self.characterMotor.velocity.z);
                 }

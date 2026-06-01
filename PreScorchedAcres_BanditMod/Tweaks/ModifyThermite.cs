@@ -10,7 +10,7 @@ namespace BanditClassicReloaded.Tweaks
         public ModifyThermite(SkillLocator skillLocator)
         {
             skillLocator.special.skillNameToken = "Thermite Bomb";
-            skillLocator.special.skillDescriptionToken = "Toss a thermite grenade that deals <style=cIsDamage>160% damage per second</style> for 7 seconds.";
+            skillLocator.special.skillDescriptionToken = "Toss a thermite grenade that deals <style=cIsDamage>160% damage per second</style> for 10 seconds.";
 
             GameObject thermitePrefab = Resources.Load<GameObject>("Prefabs/Projectiles/Thermite");
 
@@ -22,7 +22,7 @@ namespace BanditClassicReloaded.Tweaks
             thermitePrefab.GetComponent<SphereCollider>().radius = 0.5f;
 
             var ps = thermitePrefab.GetComponent<ProjectileSimple>();
-            ps.lifetime = 7f;
+            ps.lifetime = 10f;
 
             On.EntityStates.Commando.CommandoWeapon.FireThermite.OnEnter += FireThermite_OnEnter;
         }
@@ -37,6 +37,14 @@ namespace BanditClassicReloaded.Tweaks
             if (hide)
             {
                 hide.HidePistolAfterDelay(0f);
+            }
+
+            if (self.isAuthority)
+            {
+                if (self.characterMotor && !self.characterMotor.isGrounded && self.characterMotor.velocity.y < 6f)
+                {
+                    self.characterMotor.velocity = new Vector3(self.characterMotor.velocity.x, 6f, self.characterMotor.velocity.z);   //Bandit2 FireShiv Shorthop Velocity = 6
+                }
             }
         }
     }

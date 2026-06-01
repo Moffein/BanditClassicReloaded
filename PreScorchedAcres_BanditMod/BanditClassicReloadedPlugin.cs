@@ -18,7 +18,7 @@ using System.Collections;
 namespace BanditClassicReloaded
 {
     [BepInDependency("com.bepis.r2api")]
-    [BepInPlugin("com.Moffein.BanditClassicReloaded", "BanditClassicReloaded", "1.0.1")]
+    [BepInPlugin("com.Moffein.BanditClassicReloaded", "BanditClassicReloaded", "1.0.2")]
     public class BanditClassicReloadedPlugin : BaseUnityPlugin
     {
         private void Awake()

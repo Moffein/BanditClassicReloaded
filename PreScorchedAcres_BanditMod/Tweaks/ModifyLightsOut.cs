@@ -142,6 +142,11 @@ namespace BanditClassicReloaded
         public void HidePistolAfterDelay(float delay)
         {
             timer = delay;
+
+            if (timer <= 0f)
+            {
+                HidePistolInternal();
+            }
         }
 
         private void HidePistolInternal()
